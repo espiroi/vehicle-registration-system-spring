@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vehicle Registration System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101426;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 30px 8%;
+            border-bottom: 1px solid #292e45;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #a78bfa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 70px auto;
+            padding: 0 25px;
+        }
+
+        .welcome {
+            margin-bottom: 45px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #a1a8bd;
+            font-size: 16px;
+        }
+
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .vehicle-card {
+            background: #1b2035;
+            border: 1px solid #303650;
+            border-radius: 16px;
+            padding: 30px;
+            transition: 0.25s;
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        .vehicle-icon {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .vehicle-card h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .vehicle-card p {
+            color: #a1a8bd;
+            line-height: 1.6;
+            min-height: 50px;
+            margin-bottom: 25px;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .actions a {
+            display: block;
+            text-align: center;
+            padding: 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .add-button {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .add-button:hover {
+            background: #6d28d9;
+        }
+
+        .search-button {
+            border: 1px solid #7c3aed;
+            color: #c4b5fd;
+        }
+
+        .search-button:hover {
+            background: #292044;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #737b94;
+            font-size: 13px;
+        }
+
+        @media (max-width: 850px) {
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">VRS | Vehicle Registration System</div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome back!</h1>
+        <p>Manage your vehicle registrations from one place.</p>
+    </section>
+
+    <section class="vehicle-grid">
+
+        <!-- AUTOMOBILES -->
+        <div class="vehicle-card">
+            <div class="vehicle-icon">🚗</div>
+            <h2>Automobiles</h2>
+            <p>Register, search and manage automobile records.</p>
+
+            <div class="actions">
+                <a th:href="@{/automobiles/new}" class="add-button">
+                    + Add Automobile
+                </a>
+                <a th:href="@{/automobiles}" class="search-button">
+                    Search Automobiles
+                </a>
+            </div>
+        </div>
+
+        <!-- MOTORCYCLES -->
+        <div class="vehicle-card">
+            <div class="vehicle-icon">🏍️</div>
+            <h2>Motorcycles</h2>
+            <p>Manage motorcycle registrations and specifications.</p>
+
+            <div class="actions">
+                <a th:href="@{/motorcycles/new}" class="add-button">
+                    + Add Motorcycle
+                </a>
+                <a th:href="@{/motorcycles}" class="search-button">
+                    Search Motorcycles
+                </a>
+            </div>
+        </div>
+
+        <!-- UTILITY VEHICLES -->
+        <div class="vehicle-card">
+            <div class="vehicle-icon">🚚</div>
+            <h2>Utility Vehicles</h2>
+            <p>Manage utility vehicle registrations and details.</p>
+
+            <div class="actions">
+                <a th:href="@{/utility-vehicles/new}" class="add-button">
+                    + Add Utility Vehicle
+                </a>
+                <a th:href="@{/utility-vehicles}" class="search-button">
+                    Search Utility Vehicles
+                </a>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    Vehicle Registration System · Built with Spring Boot
+</footer>
+
+</body>
+</html>

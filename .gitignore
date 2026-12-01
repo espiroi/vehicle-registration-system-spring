@@ -1,0 +1,47 @@
+
+HELP.md
+
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Build output
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+*.local
+application-local.properties
+application-secret.properties
+
+# Logs
+*.log
+
+# STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/

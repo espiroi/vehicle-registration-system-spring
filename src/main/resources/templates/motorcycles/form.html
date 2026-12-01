@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Register Motorcycle</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #c084fc;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #c084fc;
+            border-bottom: 1px solid #475569;
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 7px;
+            color: #cbd5e1;
+        }
+
+        input, select {
+            padding: 11px;
+            border: 1px solid #475569;
+            border-radius: 6px;
+            background: #334155;
+            color: white;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #a855f7;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+        }
+
+        button, .back-button {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        button {
+            background: #9333ea;
+            color: white;
+        }
+
+        .back-button {
+            background: #475569;
+            color: white;
+        }
+
+        button:hover {
+            background: #7e22ce;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Register Motorcycle</h1>
+
+    <form th:action="${formAction}"
+          th:object="${motorcycle}"
+          method="post"
+          novalidate >
+
+        <h2>Motorcycle Specifications</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Mass-Power Ratio</label>
+                <input type="number" step="any"
+                       th:field="*{massPowerRatio}" required>
+
+                <p th:if="${#fields.hasErrors('massPowerRatio')}"
+                   th:errors="*{massPowerRatio}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+            </div>
+
+        </div>
+
+        <h2>Vehicle Dimensions</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Vehicle Mass (kg)</label>
+                <input type="number" step="any"
+                       th:field="*{dimensions.vehicleMass}" required>
+
+                <p th:if="${#fields.hasErrors('dimensions.vehicleMass')}"
+                   th:errors="*{dimensions.vehicleMass}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+
+            </div>
+
+            <div class="field">
+                <label>Vehicle Length (mm)</label>
+                <input type="number" step="any"
+                       th:field="*{dimensions.vehicleLength}" required>
+
+                <p th:if="${#fields.hasErrors('dimensions.vehicleLength')}"
+                   th:errors="*{dimensions.vehicleLength}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+
+            </div>
+
+            <div class="field">
+                <label>Vehicle Width (mm)</label>
+                <input type="number" step="any"
+                       th:field="*{dimensions.vehicleWidth}" required>
+
+                <p th:if="${#fields.hasErrors('dimensions.vehicleWidth')}"
+                   th:errors="*{dimensions.vehicleWidth}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+        </div>
+
+        <h2>Engine Specifications</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Engine Size</label>
+                <input type="number" step="any"
+                       th:field="*{engine.engineSize}" required>
+
+                <p th:if="${#fields.hasErrors('engine.engineSize')}"
+                   th:errors="*{engine.engineSize}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>Horse Power</label>
+                <input type="number"
+                       th:field="*{engine.horsePower}" required>
+
+                <p th:if="${#fields.hasErrors('engine.horsePower')}"
+                   th:errors="*{engine.horsePower}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>RPM</label>
+                <input type="number"
+                       th:field="*{engine.rpm}" required>
+
+                <p th:if="${#fields.hasErrors('engine.rpm')}"
+                   th:errors="*{engine.rpm}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>Engine Code</label>
+                <input type="text"
+                       th:field="*{engine.engineCode}" required>
+            </div>
+
+            <div class="field">
+                <label>Starter Engine KW</label>
+                <input type="text"
+                       th:field="*{engine.starterEngineKW}" required>
+            </div>
+
+            <div class="field">
+                <label>Mileage</label>
+                <input type="number" step="any"
+                       th:field="*{engine.mileage}" required>
+
+                <p th:if="${#fields.hasErrors('engine.mileage')}"
+                   th:errors="*{engine.mileage}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+        </div>
+
+        <h2>Emissions</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Emissions Class</label>
+                <input type="text"
+                       th:field="*{emissions.emissionsClass}" required>
+            </div>
+
+            <div class="field">
+                <label>CO2</label>
+                <input type="number" step="any"
+                       th:field="*{emissions.co2}" required>
+
+                <p th:if="${#fields.hasErrors('emissions.co2')}"
+                   th:errors="*{emissions.co2}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>Parked Decibels</label>
+                <input type="number" step="any"
+                       th:field="*{emissions.parkedDecibels}" required>
+
+                <p th:if="${#fields.hasErrors('emissions.parkedDecibels')}"
+                   th:errors="*{emissions.parkedDecibels}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+        </div>
+
+        <h2>Fuel Tank</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Fuel Type</label>
+                <input type="text"
+                       th:field="*{fuelTank.fuelType}" required>
+            </div>
+
+            <div class="field">
+                <label>Tank Capacity</label>
+                <input type="number" step="any"
+                       th:field="*{fuelTank.tankCapacity}" required>
+
+                <p th:if="${#fields.hasErrors('fuelTank.tankCapacity')}"
+                   th:errors="*{fuelTank.tankCapacity}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+        </div>
+
+        <h2>Chassis</h2>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Chassis Code</label>
+                <input type="text"
+                       th:field="*{chassis.chassisCode}" required>
+            </div>
+
+            <div class="field">
+                <label>Axle Width</label>
+                <input type="number" step="any"
+                       th:field="*{chassis.axleWidth}" required>
+
+                <p th:if="${#fields.hasErrors('chassis.axleWidth')}"
+                   th:errors="*{chassis.axleWidth}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>Number of Axles</label>
+                <input type="number"
+                       th:field="*{chassis.numberOfAxles}" required>
+
+                <p th:if="${#fields.hasErrors('chassis.numberOfAxles')}"
+                   th:errors="*{chassis.numberOfAxles}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+            <div class="field">
+                <label>Maximum Weight on Axles</label>
+                <input type="number" step="any"
+                       th:field="*{chassis.maximumWeightOnAxles}" required>
+
+
+                <p th:if="${#fields.hasErrors('chassis.numberOfAxles')}"
+                   th:errors="*{chassis.numberOfAxles}"
+                   style="color: #f87171; font-size: 13px;">
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <a href="/motorcycles" class="back-button">
+                Cancel
+            </a>
+
+            <button type="submit">
+                Save Motorcycle
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

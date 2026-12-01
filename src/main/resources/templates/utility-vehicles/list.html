@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registered Utility Vehicles</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        h1 {
+            color: #c084fc;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        a {
+            text-decoration: none;
+            color: #c084fc;
+        }
+
+        .button {
+            background: #9333ea;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #1e293b;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #334155;
+        }
+
+        th {
+            background: #6b21a8;
+            color: white;
+        }
+
+        tr:hover {
+            background: #334155;
+        }
+
+        .empty-message {
+            text-align: center;
+            margin-top: 40px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Registered Utility Vehicles</h1>
+
+    <div class="top-actions">
+        <a href="/" class="button">Main Menu</a>
+
+        <a href="/utility-vehicles/new" class="button">
+            Register Utility Vehicle
+        </a>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(utilityVehicles)}">
+
+        <thead>
+        <tr>
+            <th>License Plate</th>
+            <th>Brand</th>
+            <th>Type</th>
+            <th>Manufacturing Year</th>
+            <th>Insurance</th>
+            <th>Standing Seats</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="utilityVehicle : ${utilityVehicles}">
+
+            <td th:text="${utilityVehicle.licensePlate}"></td>
+
+            <td th:text="${utilityVehicle.brand}"></td>
+
+            <td th:text="${utilityVehicle.type}"></td>
+
+            <td th:text="${utilityVehicle.manufacturingYear}"></td>
+
+            <td th:text="${utilityVehicle.insurance ? 'Yes' : 'No'}"></td>
+
+            <td th:text="${utilityVehicle.numberOfSeatsStanding}"></td>
+
+            <td>
+                <a th:href="@{/utility-vehicles/edit/{licensePlate}(licensePlate=${utilityVehicle.licensePlate})}"
+                   style="color: #c084fc; text-decoration: none;">
+                    Edit
+                </a>
+
+                <form th:action="@{/utility-vehicles/delete/{licensePlate}(licensePlate=${utilityVehicle.licensePlate})}"
+                      method="post"
+                      style="display:inline;"
+                      onsubmit="return confirm('Are you sure you want to delete this utility vehicle?');">
+
+                    <button type="submit"
+                            style="background:#dc2626;
+                   color:white;
+                   border:none;
+                   padding:6px 12px;
+                   border-radius:6px;
+                   cursor:pointer;">
+                        Delete
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+        </tbody>
+
+    </table>
+
+    <div class="empty-message"
+         th:if="${#lists.isEmpty(utilityVehicles)}">
+
+        <h3>No utility vehicles registered yet.</h3>
+        <p>Use the Register Utility Vehicle button to add your first vehicle.</p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
