@@ -4,6 +4,9 @@ A web-based vehicle registration application built with Java and Spring Boot. Th
 
 ## Features
 
+## Application Preview
+![Vehicle Registration System Dashboard](screenshots/dashboard.png)
+
 - **Automobiles:** Register, view, and manage automobiles.
 - **Motorcycles:** Register, view, and manage motorcycles.
 - **Utility Vehicles:** Register, view, and manage utility vehicles.
